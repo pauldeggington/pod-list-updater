@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "pods": [
   {
    "id": "commercial",
@@ -70,6 +70,8 @@
     "Scrivener",
     "SketchUp",
     "Style3D",
+    "Airtable",
+    "Camtasia",
     "Google Workspace",
     "powerpoint",
     "notion"
@@ -162,13 +164,13 @@
     "Viator",
     "World of Hyatt",
     "Xfinity",
-    "Google Workspace",
     "Airtable",
     "Camtasia",
     "Crunchbase",
     "Kyriba",
     "QuickBooks Angular",
     "TurboTax",
+    "Google Workspace",
     "powerpoint",
     "notion"
    ]
@@ -242,9 +244,9 @@
     "Veeva Vault",
     "WEX Benefits",
     "Zocdoc",
-    "Google Workspace",
     "Cursor",
-    "Stedi"
+    "Stedi",
+    "Google Workspace"
    ]
   },
   {
@@ -297,11 +299,11 @@
     "Viator",
     "World of Hyatt",
     "Xfinity",
-    "Google Workspace",
     "Crunchbase",
     "Kyriba",
     "QuickBooks Angular",
-    "TurboTax"
+    "TurboTax",
+    "Google Workspace"
    ]
   },
   {
@@ -353,9 +355,9 @@
     "Redmine",
     "SignUpGenius",
     "Slack",
-    "Google Workspace",
     "Airtable",
     "Stedi",
+    "Google Workspace",
     "powerpoint",
     "notion"
    ]
@@ -447,13 +449,13 @@
     "Odoo",
     "QuickBooks",
     "SignalDesk",
-    "Google Workspace",
     "Airtable",
     "Camtasia",
     "Crunchbase",
     "Kyriba",
     "QuickBooks Angular",
     "TurboTax",
+    "Google Workspace",
     "powerpoint",
     "notion"
    ]

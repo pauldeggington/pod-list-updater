@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Feather: Pod filter menu
 // @namespace    local.feather.pod-menu
-// @version      2.4.24
+// @version      2.4.25
 // @description  Adds a pod menu to the CheckSet task list: filter the Runtime Findings V2 and Individual Apps tasks by POD.
 // @match        https://feather.openai.com/*
 // @noframes
@@ -20,7 +20,7 @@
   if (window.__podMenuLoaded) return;
   window.__podMenuLoaded = true;
 
-  const VERSION = '2.4.24';
+  const VERSION = '2.4.25';
   const TAG = '[podmenu v' + VERSION + ']';
 
   /* ======================= Pod data ======================= */
@@ -29,7 +29,7 @@
   // "updated" date is the same as or newer than the built-in date.
   /* POD_DATA_START */
   const BUILTIN_POD_DATA = {
-    "updated": "2026-11-28",
+    "updated": "2026-11-29",
     "groups": [
       {
         "name": "Runtime Findings V2",
@@ -103,6 +103,8 @@
               "Scrivener",
               "SketchUp",
               "Style3D",
+              "Airtable",
+              "Camtasia",
               "Google Workspace",
               "powerpoint",
               "notion"
@@ -195,13 +197,13 @@
               "Viator",
               "World of Hyatt",
               "Xfinity",
-              "Google Workspace",
               "Airtable",
               "Camtasia",
               "Crunchbase",
               "Kyriba",
               "QuickBooks Angular",
               "TurboTax",
+              "Google Workspace",
               "powerpoint",
               "notion"
             ]
@@ -275,9 +277,9 @@
               "Veeva Vault",
               "WEX Benefits",
               "Zocdoc",
-              "Google Workspace",
               "Cursor",
-              "Stedi"
+              "Stedi",
+              "Google Workspace"
             ]
           },
           {
@@ -330,11 +332,11 @@
               "Viator",
               "World of Hyatt",
               "Xfinity",
-              "Google Workspace",
               "Crunchbase",
               "Kyriba",
               "QuickBooks Angular",
-              "TurboTax"
+              "TurboTax",
+              "Google Workspace"
             ]
           },
           {
@@ -386,9 +388,9 @@
               "Redmine",
               "SignUpGenius",
               "Slack",
-              "Google Workspace",
               "Airtable",
               "Stedi",
+              "Google Workspace",
               "powerpoint",
               "notion"
             ]
@@ -480,13 +482,13 @@
               "Odoo",
               "QuickBooks",
               "SignalDesk",
-              "Google Workspace",
               "Airtable",
               "Camtasia",
               "Crunchbase",
               "Kyriba",
               "QuickBooks Angular",
               "TurboTax",
+              "Google Workspace",
               "powerpoint",
               "notion"
             ]
