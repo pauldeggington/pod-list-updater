@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Feather: Pod filter menu
 // @namespace    local.feather.pod-menu
-// @version      2.3.33
+// @version      2.3.34
 // @description  Adds a pod menu to the CheckSet task list: filter the Runtime Findings V2 and Individual Apps tasks by POD.
 // @match        https://feather.openai.com/*
 // @noframes
@@ -18,7 +18,7 @@
   if (window.__podMenuLoaded) return;
   window.__podMenuLoaded = true;
 
-  const VERSION = '2.3.33';
+  const VERSION = '2.3.34';
   const TAG = '[podmenu v' + VERSION + ']';
 
   /* ======================= Pod data ======================= */
@@ -26,18 +26,18 @@
   // menu ("Import pod list...") without touching this file. Imported data wins only while its
   // "updated" date is the same as or newer than the built-in date.
   /* POD_DATA_START */
-  // Last read 2026-12-10. Sources: /testing-batch/new-runtime-findings-v2/introduction ("Runtime Apps by POD", incl. each POD's "Additional tasks"),
+  // Last read 2026-12-12. Sources: /testing-batch/new-runtime-findings-v2/introduction ("Runtime Apps by POD", incl. each POD's "Additional tasks"),
   //          /individual-apps/introduction ("Applications by POD").
   const BUILTIN_POD_DATA = {
-    "updated": "2026-12-10",
+    "updated": "2026-12-12",
     "groups": [
       { "name": "Runtime Findings V2", "pods": [
-        { "id": "v2-commercial", "name": "Commercial", "apps": ["Agoda","Clay","Fandango","Google Analytics","Houzz","Instacart","LinkedIn","LinkedIn Simple","Microsoft Dynamics 365 Sales","Microsoft Dynamics 365 Sales Simple","RentCafe","Shopify","Target","Vendoo","Walmart Agent Hub","Zendesk","Zendesk V2","ClickUp","Document360","Dropbox","eFax","Gmail","Google Contacts","Google Workspace","Lattice","Loom","Microsoft Office","MyCase","Notion","Obsidian","Slack","Slack Simple","Westlaw","Maya","Style3D","Airtable","westlaw-website","notion"] },
-        { "id": "v2-creative", "name": "Creative & Design", "apps": ["Maya","Style3D","ClickUp","Document360","Dropbox","eFax","Gmail","Google Contacts","Google Workspace","Lattice","Loom","Microsoft Office","MyCase","Notion","Obsidian","Slack","Slack Simple","Westlaw","Bloomberg Terminal","Chase Simple","ClaimIt","ExpertNetwork","Fidelity","IRS Individual","MissingMoney","Agoda","Clay","Fandango","Google Analytics","Houzz","Instacart","LinkedIn","LinkedIn Simple","Microsoft Dynamics 365 Sales","Microsoft Dynamics 365 Sales Simple","RentCafe","Shopify","Target","Vendoo","Walmart Agent Hub","Zendesk","Zendesk V2","Airtable","Statista","westlaw-website","notion"] },
-        { "id": "v2-engineering", "name": "Engineering & Data", "apps": ["Amplitude","Azure DevOps","Bastion","BigQuery","Coop","Databricks","Datadog","Datadog Logs","GitHub","GitHub Simple","Hive","Looker BI","Microsoft Power BI","Tableau","Agoda","Clay","Fandango","Google Analytics","Houzz","Instacart","LinkedIn","LinkedIn Simple","Microsoft Dynamics 365 Sales","Microsoft Dynamics 365 Sales Simple","RentCafe","Shopify","Target","Vendoo","Walmart Agent Hub","Zendesk","Zendesk V2","3M CodeFinder","Aetna","Care","ClassPass","COROS","CoverMyMeds","HealthEquity","Mindbody","MyFitnessPal","PACS DICOM","Stedi","WEX Benefits","Google Workspace","Cloudflare","UpToDate","Veeva Vault","VS Code","Zocdoc"] },
-        { "id": "v2-finance", "name": "Finance & Markets", "apps": ["Bloomberg Terminal","Chase Simple","ClaimIt","ExpertNetwork","Fidelity","IRS Individual","MissingMoney","Agoda","Clay","Fandango","Google Analytics","Houzz","Instacart","LinkedIn","LinkedIn Simple","Microsoft Dynamics 365 Sales","Microsoft Dynamics 365 Sales Simple","RentCafe","Shopify","Target","Vendoo","Walmart Agent Hub","Zendesk","Zendesk V2","Google Workspace","Statista"] },
-        { "id": "v2-healthcare", "name": "Healthcare", "apps": ["3M CodeFinder","Aetna","Care","ClassPass","COROS","CoverMyMeds","HealthEquity","Mindbody","MyFitnessPal","PACS DICOM","Stedi","WEX Benefits","ClickUp","Document360","Dropbox","eFax","Gmail","Google Contacts","Google Workspace","Lattice","Loom","Microsoft Office","MyCase","Notion","Obsidian","Slack","Slack Simple","Westlaw","Airtable","UpToDate","Veeva Vault","Zocdoc","westlaw-website","notion"] },
-        { "id": "v2-productivity", "name": "Productivity", "apps": ["ClickUp","Document360","Dropbox","eFax","Gmail","Google Contacts","Google Workspace","Lattice","Loom","Microsoft Office","MyCase","Notion","Obsidian","Slack","Slack Simple","Westlaw","Agoda","Clay","Fandango","Google Analytics","Houzz","Instacart","LinkedIn","LinkedIn Simple","Microsoft Dynamics 365 Sales","Microsoft Dynamics 365 Sales Simple","RentCafe","Shopify","Target","Vendoo","Walmart Agent Hub","Zendesk","Zendesk V2","Maya","Style3D","Bloomberg Terminal","Chase Simple","ClaimIt","ExpertNetwork","Fidelity","IRS Individual","MissingMoney","Airtable","Statista","westlaw-website","notion"] }
+        { "id": "v2-commercial", "name": "Commercial", "apps": ["Clay","Google Analytics","WhatsApp Business","Microsoft Office","Notion","Google Workspace","AT&T","Box","Camtasia","Canva","Confluence","CorelDRAW","DocuSign","Fandango","FullEnrich","Gmail","Meta Business Suite","Scrivener","Westlaw","Zoho CRM","zohocrm-website","westlaw-website","notion"] },
+        { "id": "v2-creative", "name": "Creative & Design", "apps": ["Microsoft Office","Notion","Clay","Google Analytics","WhatsApp Business","Google Workspace","AT&T","Box","Camtasia","Canva","Confluence","CorelDRAW","DocuSign","Fandango","FullEnrich","Gmail","Meta Business Suite","MissingMoney","Odoo","QuickBooks","Scrivener","SignalDesk","Statista","Westlaw","Zoho CRM","zohocrm-website","westlaw-website","notion"] },
+        { "id": "v2-engineering", "name": "Engineering & Data", "apps": ["Tableau","Clay","Google Analytics","WhatsApp Business","Google Workspace","AT&T","Care","Coop","Datadog Logs","Fandango","FullEnrich","Meta Business Suite","MyFitnessPal","UnitedHealthcare","Zoho CRM","zohocrm-website"] },
+        { "id": "v2-finance", "name": "Finance & Markets", "apps": ["Clay","Google Analytics","WhatsApp Business","Google Workspace","AT&T","Fandango","FullEnrich","Meta Business Suite","MissingMoney","Odoo","QuickBooks","SignalDesk","Statista","Zoho CRM","zohocrm-website"] },
+        { "id": "v2-healthcare", "name": "Healthcare", "apps": ["Microsoft Office","Notion","Google Workspace","Box","Care","Confluence","DocuSign","Gmail","MyFitnessPal","UnitedHealthcare","Westlaw","westlaw-website","notion"] },
+        { "id": "v2-productivity", "name": "Productivity", "apps": ["Microsoft Office","Notion","Clay","Google Analytics","WhatsApp Business","Google Workspace","AT&T","Box","Camtasia","Canva","Confluence","CorelDRAW","DocuSign","Fandango","FullEnrich","Gmail","Meta Business Suite","MissingMoney","Odoo","QuickBooks","Scrivener","SignalDesk","Statista","Westlaw","Zoho CRM","zohocrm-website","westlaw-website","notion"] }
       ] },
       { "name": "Individual apps", "pods": [
         { "id": "ia-commercial", "name": "Commercial", "apps": ["Ahrefs Site Explorer","Amazon Ads Campaign Manager","AWeber","Constant Contact","ConvertKit","eBay Seller Hub","Getfly CRM","GetResponse","Google Analytics","Google Trends","HoneyBook","Instantly","Kommo CRM","LinkedIn Campaign Manager","Pipedrive","Salesforce"] },
