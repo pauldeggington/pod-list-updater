@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Feather: Pod filter menu
 // @namespace    local.feather.pod-menu
-// @version      2.4.31
+// @version      2.4.32
 // @description  Adds a pod menu to the CheckSet task list: filter the Runtime Findings V2 and Individual Apps tasks by POD.
 // @match        https://feather.openai.com/*
 // @noframes
@@ -20,7 +20,7 @@
   if (window.__podMenuLoaded) return;
   window.__podMenuLoaded = true;
 
-  const VERSION = '2.4.31';
+  const VERSION = '2.4.32';
   const TAG = '[podmenu v' + VERSION + ']';
 
   /* ======================= Pod data ======================= */
@@ -29,7 +29,7 @@
   // "updated" date is the same as or newer than the built-in date.
   /* POD_DATA_START */
   const BUILTIN_POD_DATA = {
-    "updated": "2026-12-12",
+    "updated": "2026-12-13",
     "groups": [
       {
         "name": "Runtime Findings V2",
@@ -38,159 +38,123 @@
             "id": "v2-commercial",
             "name": "Commercial",
             "apps": [
-              "Clay",
-              "Google Analytics",
-              "WhatsApp Business",
-              "Microsoft Office",
-              "Notion",
+              "Shopify",
+              "ClickUp",
               "Google Workspace",
-              "AT&T",
+              "Slack",
               "Box",
-              "Camtasia",
-              "Canva",
-              "Confluence",
-              "CorelDRAW",
-              "DocuSign",
-              "Fandango",
-              "FullEnrich",
-              "Gmail",
-              "Meta Business Suite",
-              "Scrivener",
-              "Westlaw",
-              "Zoho CRM",
-              "zohocrm-website",
-              "westlaw-website",
-              "notion"
+              "Instacart",
+              "Loop Returns",
+              "Microsoft Excel",
+              "Microsoft Word",
+              "MyCase",
+              "Obsidian",
+              "Samsung Support",
+              "SignUpGenius",
+              "Walmart Agent Hub"
             ]
           },
           {
             "id": "v2-creative",
             "name": "Creative & Design",
             "apps": [
-              "Microsoft Office",
-              "Notion",
-              "Clay",
-              "Google Analytics",
-              "WhatsApp Business",
+              "ClickUp",
               "Google Workspace",
-              "AT&T",
+              "Slack",
+              "Shopify",
+              "Bloomberg",
               "Box",
-              "Camtasia",
-              "Canva",
-              "Confluence",
-              "CorelDRAW",
-              "DocuSign",
-              "Fandango",
-              "FullEnrich",
-              "Gmail",
-              "Meta Business Suite",
-              "MissingMoney",
-              "Odoo",
+              "Crunchbase",
+              "Fidelity",
+              "Instacart",
+              "Loop Returns",
+              "Microsoft Excel",
+              "Microsoft Word",
+              "MyCase",
+              "Obsidian",
+              "Oracle EPM",
               "QuickBooks",
-              "Scrivener",
-              "SignalDesk",
-              "Statista",
-              "Westlaw",
-              "Zoho CRM",
-              "zohocrm-website",
-              "westlaw-website",
-              "notion"
+              "Samsung Support",
+              "SignUpGenius",
+              "TurboTax",
+              "Walmart Agent Hub"
             ]
           },
           {
             "id": "v2-engineering",
             "name": "Engineering & Data",
             "apps": [
+              "Sentry",
               "Tableau",
-              "Clay",
-              "Google Analytics",
-              "WhatsApp Business",
+              "Shopify",
               "Google Workspace",
-              "AT&T",
-              "Care",
-              "Coop",
-              "Datadog Logs",
-              "Fandango",
-              "FullEnrich",
-              "Meta Business Suite",
-              "MyFitnessPal",
-              "UnitedHealthcare",
-              "Zoho CRM",
-              "zohocrm-website"
+              "Bastion",
+              "Cypress",
+              "Instacart",
+              "Loop Returns",
+              "OpenMRS",
+              "Samsung Support",
+              "Walmart Agent Hub"
             ]
           },
           {
             "id": "v2-finance",
             "name": "Finance & Markets",
             "apps": [
-              "Clay",
-              "Google Analytics",
-              "WhatsApp Business",
+              "Shopify",
               "Google Workspace",
-              "AT&T",
-              "Fandango",
-              "FullEnrich",
-              "Meta Business Suite",
-              "MissingMoney",
-              "Odoo",
+              "Bloomberg",
+              "Crunchbase",
+              "Fidelity",
+              "Instacart",
+              "Loop Returns",
+              "Oracle EPM",
               "QuickBooks",
-              "SignalDesk",
-              "Statista",
-              "Zoho CRM",
-              "zohocrm-website"
+              "Samsung Support",
+              "TurboTax",
+              "Walmart Agent Hub"
             ]
           },
           {
             "id": "v2-healthcare",
             "name": "Healthcare",
             "apps": [
-              "Microsoft Office",
-              "Notion",
+              "ClickUp",
               "Google Workspace",
+              "Slack",
               "Box",
-              "Care",
-              "Confluence",
-              "DocuSign",
-              "Gmail",
-              "MyFitnessPal",
-              "UnitedHealthcare",
-              "Westlaw",
-              "westlaw-website",
-              "notion"
+              "Microsoft Excel",
+              "Microsoft Word",
+              "MyCase",
+              "Obsidian",
+              "OpenMRS",
+              "SignUpGenius"
             ]
           },
           {
             "id": "v2-productivity",
             "name": "Productivity",
             "apps": [
-              "Microsoft Office",
-              "Notion",
-              "Clay",
-              "Google Analytics",
-              "WhatsApp Business",
+              "ClickUp",
               "Google Workspace",
-              "AT&T",
+              "Slack",
+              "Shopify",
+              "Bloomberg",
               "Box",
-              "Camtasia",
-              "Canva",
-              "Confluence",
-              "CorelDRAW",
-              "DocuSign",
-              "Fandango",
-              "FullEnrich",
-              "Gmail",
-              "Meta Business Suite",
-              "MissingMoney",
-              "Odoo",
+              "Crunchbase",
+              "Fidelity",
+              "Instacart",
+              "Loop Returns",
+              "Microsoft Excel",
+              "Microsoft Word",
+              "MyCase",
+              "Obsidian",
+              "Oracle EPM",
               "QuickBooks",
-              "Scrivener",
-              "SignalDesk",
-              "Statista",
-              "Westlaw",
-              "Zoho CRM",
-              "zohocrm-website",
-              "westlaw-website",
-              "notion"
+              "Samsung Support",
+              "SignUpGenius",
+              "TurboTax",
+              "Walmart Agent Hub"
             ]
           }
         ]
