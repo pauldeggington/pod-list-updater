@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Feather: Pod filter menu
 // @namespace    local.feather.pod-menu
-// @version      2.4.32
+// @version      2.4.33
 // @description  Adds a pod menu to the CheckSet task list: filter the Runtime Findings V2 and Individual Apps tasks by POD.
 // @match        https://feather.openai.com/*
 // @noframes
@@ -20,7 +20,7 @@
   if (window.__podMenuLoaded) return;
   window.__podMenuLoaded = true;
 
-  const VERSION = '2.4.32';
+  const VERSION = '2.4.33';
   const TAG = '[podmenu v' + VERSION + ']';
 
   /* ======================= Pod data ======================= */
@@ -29,7 +29,7 @@
   // "updated" date is the same as or newer than the built-in date.
   /* POD_DATA_START */
   const BUILTIN_POD_DATA = {
-    "updated": "2026-12-13",
+    "updated": "2026-12-15",
     "groups": [
       {
         "name": "Runtime Findings V2",
@@ -38,123 +38,62 @@
             "id": "v2-commercial",
             "name": "Commercial",
             "apps": [
+              "Amazon",
+              "Amazon Seller Central",
               "Shopify",
-              "ClickUp",
-              "Google Workspace",
-              "Slack",
-              "Box",
-              "Instacart",
-              "Loop Returns",
-              "Microsoft Excel",
-              "Microsoft Word",
-              "MyCase",
-              "Obsidian",
-              "Samsung Support",
-              "SignUpGenius",
-              "Walmart Agent Hub"
+              "Walmart",
+              "Google Workspace"
             ]
           },
           {
             "id": "v2-creative",
             "name": "Creative & Design",
             "apps": [
-              "ClickUp",
-              "Google Workspace",
-              "Slack",
-              "Shopify",
-              "Bloomberg",
-              "Box",
-              "Crunchbase",
-              "Fidelity",
-              "Instacart",
-              "Loop Returns",
-              "Microsoft Excel",
-              "Microsoft Word",
-              "MyCase",
-              "Obsidian",
-              "Oracle EPM",
-              "QuickBooks",
-              "Samsung Support",
-              "SignUpGenius",
-              "TurboTax",
-              "Walmart Agent Hub"
+              "Google Workspace"
             ]
           },
           {
             "id": "v2-engineering",
             "name": "Engineering & Data",
             "apps": [
-              "Sentry",
-              "Tableau",
-              "Shopify",
-              "Google Workspace",
-              "Bastion",
-              "Cypress",
-              "Instacart",
-              "Loop Returns",
-              "OpenMRS",
-              "Samsung Support",
-              "Walmart Agent Hub"
+              "Google Workspace"
             ]
           },
           {
             "id": "v2-finance",
             "name": "Finance & Markets",
             "apps": [
-              "Shopify",
-              "Google Workspace",
-              "Bloomberg",
-              "Crunchbase",
-              "Fidelity",
-              "Instacart",
-              "Loop Returns",
-              "Oracle EPM",
-              "QuickBooks",
-              "Samsung Support",
-              "TurboTax",
-              "Walmart Agent Hub"
+              "American Express",
+              "Bank of America",
+              "BILL",
+              "BlackLine",
+              "Chase",
+              "Citi",
+              "PayPal",
+              "QuickBooks Online",
+              "Ramp",
+              "Sage Intacct",
+              "Square",
+              "Wells Fargo",
+              "Xero Accounting",
+              "Zip Procurement",
+              "Google Workspace"
             ]
           },
           {
             "id": "v2-healthcare",
             "name": "Healthcare",
             "apps": [
-              "ClickUp",
-              "Google Workspace",
-              "Slack",
-              "Box",
-              "Microsoft Excel",
-              "Microsoft Word",
-              "MyCase",
-              "Obsidian",
-              "OpenMRS",
-              "SignUpGenius"
+              "Google Workspace"
             ]
           },
           {
             "id": "v2-productivity",
             "name": "Productivity",
             "apps": [
-              "ClickUp",
               "Google Workspace",
-              "Slack",
-              "Shopify",
-              "Bloomberg",
-              "Box",
-              "Crunchbase",
-              "Fidelity",
-              "Instacart",
-              "Loop Returns",
-              "Microsoft Excel",
-              "Microsoft Word",
-              "MyCase",
-              "Obsidian",
-              "Oracle EPM",
-              "QuickBooks",
-              "Samsung Support",
-              "SignUpGenius",
-              "TurboTax",
-              "Walmart Agent Hub"
+              "Gusto",
+              "Slack"
             ]
           }
         ]

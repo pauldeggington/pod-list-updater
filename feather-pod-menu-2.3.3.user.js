@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Feather: Pod filter menu
 // @namespace    local.feather.pod-menu
-// @version      2.3.35
+// @version      2.3.36
 // @description  Adds a pod menu to the CheckSet task list: filter the Runtime Findings V2 and Individual Apps tasks by POD.
 // @match        https://feather.openai.com/*
 // @noframes
@@ -18,7 +18,7 @@
   if (window.__podMenuLoaded) return;
   window.__podMenuLoaded = true;
 
-  const VERSION = '2.3.35';
+  const VERSION = '2.3.36';
   const TAG = '[podmenu v' + VERSION + ']';
 
   /* ======================= Pod data ======================= */
@@ -26,18 +26,18 @@
   // menu ("Import pod list...") without touching this file. Imported data wins only while its
   // "updated" date is the same as or newer than the built-in date.
   /* POD_DATA_START */
-  // Last read 2026-12-13. Sources: /testing-batch/new-runtime-findings-v2/introduction ("Runtime Apps by POD", incl. each POD's "Additional tasks"),
+  // Last read 2026-12-15. Sources: /testing-batch/new-runtime-findings-v2/introduction ("Runtime Apps by POD", incl. each POD's "Additional tasks"),
   //          /individual-apps/introduction ("Applications by POD").
   const BUILTIN_POD_DATA = {
-    "updated": "2026-12-13",
+    "updated": "2026-12-15",
     "groups": [
       { "name": "Runtime Findings V2", "pods": [
-        { "id": "v2-commercial", "name": "Commercial", "apps": ["Shopify","ClickUp","Google Workspace","Slack","Box","Instacart","Loop Returns","Microsoft Excel","Microsoft Word","MyCase","Obsidian","Samsung Support","SignUpGenius","Walmart Agent Hub"] },
-        { "id": "v2-creative", "name": "Creative & Design", "apps": ["ClickUp","Google Workspace","Slack","Shopify","Bloomberg","Box","Crunchbase","Fidelity","Instacart","Loop Returns","Microsoft Excel","Microsoft Word","MyCase","Obsidian","Oracle EPM","QuickBooks","Samsung Support","SignUpGenius","TurboTax","Walmart Agent Hub"] },
-        { "id": "v2-engineering", "name": "Engineering & Data", "apps": ["Sentry","Tableau","Shopify","Google Workspace","Bastion","Cypress","Instacart","Loop Returns","OpenMRS","Samsung Support","Walmart Agent Hub"] },
-        { "id": "v2-finance", "name": "Finance & Markets", "apps": ["Shopify","Google Workspace","Bloomberg","Crunchbase","Fidelity","Instacart","Loop Returns","Oracle EPM","QuickBooks","Samsung Support","TurboTax","Walmart Agent Hub"] },
-        { "id": "v2-healthcare", "name": "Healthcare", "apps": ["ClickUp","Google Workspace","Slack","Box","Microsoft Excel","Microsoft Word","MyCase","Obsidian","OpenMRS","SignUpGenius"] },
-        { "id": "v2-productivity", "name": "Productivity", "apps": ["ClickUp","Google Workspace","Slack","Shopify","Bloomberg","Box","Crunchbase","Fidelity","Instacart","Loop Returns","Microsoft Excel","Microsoft Word","MyCase","Obsidian","Oracle EPM","QuickBooks","Samsung Support","SignUpGenius","TurboTax","Walmart Agent Hub"] }
+        { "id": "v2-commercial", "name": "Commercial", "apps": ["Amazon","Amazon Seller Central","Shopify","Walmart","Google Workspace"] },
+        { "id": "v2-creative", "name": "Creative & Design", "apps": ["Google Workspace"] },
+        { "id": "v2-engineering", "name": "Engineering & Data", "apps": ["Google Workspace"] },
+        { "id": "v2-finance", "name": "Finance & Markets", "apps": ["American Express","Bank of America","BILL","BlackLine","Chase","Citi","PayPal","QuickBooks Online","Ramp","Sage Intacct","Square","Wells Fargo","Xero Accounting","Zip Procurement","Google Workspace"] },
+        { "id": "v2-healthcare", "name": "Healthcare", "apps": ["Google Workspace"] },
+        { "id": "v2-productivity", "name": "Productivity", "apps": ["Google Workspace","Gusto","Slack"] }
       ] },
       { "name": "Individual apps", "pods": [
         { "id": "ia-commercial", "name": "Commercial", "apps": ["Ahrefs Site Explorer","Amazon Ads Campaign Manager","AWeber","Constant Contact","ConvertKit","eBay Seller Hub","Getfly CRM","GetResponse","Google Analytics","Google Trends","HoneyBook","Instantly","Kommo CRM","LinkedIn Campaign Manager","Pipedrive","Salesforce"] },

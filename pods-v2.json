@@ -1,127 +1,66 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-15",
  "pods": [
   {
    "id": "commercial",
    "name": "Commercial",
    "apps": [
+    "Amazon",
+    "Amazon Seller Central",
     "Shopify",
-    "ClickUp",
-    "Google Workspace",
-    "Slack",
-    "Box",
-    "Instacart",
-    "Loop Returns",
-    "Microsoft Excel",
-    "Microsoft Word",
-    "MyCase",
-    "Obsidian",
-    "Samsung Support",
-    "SignUpGenius",
-    "Walmart Agent Hub"
+    "Walmart",
+    "Google Workspace"
    ]
   },
   {
    "id": "creative-design",
    "name": "Creative & Design",
    "apps": [
-    "ClickUp",
-    "Google Workspace",
-    "Slack",
-    "Shopify",
-    "Bloomberg",
-    "Box",
-    "Crunchbase",
-    "Fidelity",
-    "Instacart",
-    "Loop Returns",
-    "Microsoft Excel",
-    "Microsoft Word",
-    "MyCase",
-    "Obsidian",
-    "Oracle EPM",
-    "QuickBooks",
-    "Samsung Support",
-    "SignUpGenius",
-    "TurboTax",
-    "Walmart Agent Hub"
+    "Google Workspace"
    ]
   },
   {
    "id": "engineering-data",
    "name": "Engineering & Data",
    "apps": [
-    "Sentry",
-    "Tableau",
-    "Shopify",
-    "Google Workspace",
-    "Bastion",
-    "Cypress",
-    "Instacart",
-    "Loop Returns",
-    "OpenMRS",
-    "Samsung Support",
-    "Walmart Agent Hub"
+    "Google Workspace"
    ]
   },
   {
    "id": "finance-markets",
    "name": "Finance & Markets",
    "apps": [
-    "Shopify",
-    "Google Workspace",
-    "Bloomberg",
-    "Crunchbase",
-    "Fidelity",
-    "Instacart",
-    "Loop Returns",
-    "Oracle EPM",
-    "QuickBooks",
-    "Samsung Support",
-    "TurboTax",
-    "Walmart Agent Hub"
+    "American Express",
+    "Bank of America",
+    "BILL",
+    "BlackLine",
+    "Chase",
+    "Citi",
+    "PayPal",
+    "QuickBooks Online",
+    "Ramp",
+    "Sage Intacct",
+    "Square",
+    "Wells Fargo",
+    "Xero Accounting",
+    "Zip Procurement",
+    "Google Workspace"
    ]
   },
   {
    "id": "healthcare",
    "name": "Healthcare",
    "apps": [
-    "ClickUp",
-    "Google Workspace",
-    "Slack",
-    "Box",
-    "Microsoft Excel",
-    "Microsoft Word",
-    "MyCase",
-    "Obsidian",
-    "OpenMRS",
-    "SignUpGenius"
+    "Google Workspace"
    ]
   },
   {
    "id": "productivity",
    "name": "Productivity",
    "apps": [
-    "ClickUp",
     "Google Workspace",
-    "Slack",
-    "Shopify",
-    "Bloomberg",
-    "Box",
-    "Crunchbase",
-    "Fidelity",
-    "Instacart",
-    "Loop Returns",
-    "Microsoft Excel",
-    "Microsoft Word",
-    "MyCase",
-    "Obsidian",
-    "Oracle EPM",
-    "QuickBooks",
-    "Samsung Support",
-    "SignUpGenius",
-    "TurboTax",
-    "Walmart Agent Hub"
+    "Gusto",
+    "Slack"
    ]
   }
  ]
