@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Feather: Pod filter menu
 // @namespace    local.feather.pod-menu
-// @version      2.4.33
+// @version      2.4.34
 // @description  Adds a pod menu to the CheckSet task list: filter the Runtime Findings V2 and Individual Apps tasks by POD.
 // @match        https://feather.openai.com/*
 // @noframes
@@ -20,7 +20,7 @@
   if (window.__podMenuLoaded) return;
   window.__podMenuLoaded = true;
 
-  const VERSION = '2.4.33';
+  const VERSION = '2.4.34';
   const TAG = '[podmenu v' + VERSION + ']';
 
   /* ======================= Pod data ======================= */
@@ -29,7 +29,7 @@
   // "updated" date is the same as or newer than the built-in date.
   /* POD_DATA_START */
   const BUILTIN_POD_DATA = {
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "groups": [
       {
         "name": "Runtime Findings V2",
@@ -38,24 +38,53 @@
             "id": "v2-commercial",
             "name": "Commercial",
             "apps": [
-              "Amazon",
-              "Amazon Seller Central",
+              "Clay",
+              "HubSpot",
+              "LinkedIn",
               "Shopify",
-              "Walmart",
-              "Google Workspace"
+              "WhatsApp Business",
+              "ClickUp",
+              "Dropbox",
+              "Microsoft Excel",
+              "MS Office",
+              "Notion",
+              "Slack",
+              "Google Workspace",
+              "notion"
             ]
           },
           {
             "id": "v2-creative",
             "name": "Creative & Design",
             "apps": [
-              "Google Workspace"
+              "ClickUp",
+              "Dropbox",
+              "Microsoft Excel",
+              "MS Office",
+              "Notion",
+              "Slack",
+              "Square",
+              "Clay",
+              "HubSpot",
+              "LinkedIn",
+              "Shopify",
+              "WhatsApp Business",
+              "Google Workspace",
+              "notion"
             ]
           },
           {
             "id": "v2-engineering",
             "name": "Engineering & Data",
             "apps": [
+              "Databricks",
+              "Datadog Logs",
+              "Tableau",
+              "Clay",
+              "HubSpot",
+              "LinkedIn",
+              "Shopify",
+              "WhatsApp Business",
               "Google Workspace"
             ]
           },
@@ -63,20 +92,12 @@
             "id": "v2-finance",
             "name": "Finance & Markets",
             "apps": [
-              "American Express",
-              "Bank of America",
-              "BILL",
-              "BlackLine",
-              "Chase",
-              "Citi",
-              "PayPal",
-              "QuickBooks Online",
-              "Ramp",
-              "Sage Intacct",
               "Square",
-              "Wells Fargo",
-              "Xero Accounting",
-              "Zip Procurement",
+              "Clay",
+              "HubSpot",
+              "LinkedIn",
+              "Shopify",
+              "WhatsApp Business",
               "Google Workspace"
             ]
           },
@@ -84,16 +105,34 @@
             "id": "v2-healthcare",
             "name": "Healthcare",
             "apps": [
-              "Google Workspace"
+              "ClickUp",
+              "Dropbox",
+              "Microsoft Excel",
+              "MS Office",
+              "Notion",
+              "Slack",
+              "Google Workspace",
+              "notion"
             ]
           },
           {
             "id": "v2-productivity",
             "name": "Productivity",
             "apps": [
+              "ClickUp",
+              "Dropbox",
+              "Microsoft Excel",
+              "MS Office",
+              "Notion",
+              "Slack",
+              "Clay",
+              "HubSpot",
+              "LinkedIn",
+              "Shopify",
+              "WhatsApp Business",
+              "Square",
               "Google Workspace",
-              "Gusto",
-              "Slack"
+              "notion"
             ]
           }
         ]
