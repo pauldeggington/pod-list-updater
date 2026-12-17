@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Feather: Pod filter menu
 // @namespace    local.feather.pod-menu
-// @version      2.3.37
+// @version      2.3.38
 // @description  Adds a pod menu to the CheckSet task list: filter the Runtime Findings V2 and Individual Apps tasks by POD.
 // @match        https://feather.openai.com/*
 // @noframes
@@ -18,7 +18,7 @@
   if (window.__podMenuLoaded) return;
   window.__podMenuLoaded = true;
 
-  const VERSION = '2.3.37';
+  const VERSION = '2.3.38';
   const TAG = '[podmenu v' + VERSION + ']';
 
   /* ======================= Pod data ======================= */
@@ -26,18 +26,18 @@
   // menu ("Import pod list...") without touching this file. Imported data wins only while its
   // "updated" date is the same as or newer than the built-in date.
   /* POD_DATA_START */
-  // Last read 2026-12-16. Sources: /testing-batch/new-runtime-findings-v2/introduction ("Runtime Apps by POD", incl. each POD's "Additional tasks"),
+  // Last read 2026-12-17. Sources: /testing-batch/new-runtime-findings-v2/introduction ("Runtime Apps by POD", incl. each POD's "Additional tasks"),
   //          /individual-apps/introduction ("Applications by POD").
   const BUILTIN_POD_DATA = {
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "groups": [
       { "name": "Runtime Findings V2", "pods": [
-        { "id": "v2-commercial", "name": "Commercial", "apps": ["Clay","HubSpot","LinkedIn","Shopify","WhatsApp Business","ClickUp","Dropbox","Microsoft Excel","MS Office","Notion","Slack","Google Workspace","notion"] },
-        { "id": "v2-creative", "name": "Creative & Design", "apps": ["ClickUp","Dropbox","Microsoft Excel","MS Office","Notion","Slack","Square","Clay","HubSpot","LinkedIn","Shopify","WhatsApp Business","Google Workspace","notion"] },
-        { "id": "v2-engineering", "name": "Engineering & Data", "apps": ["Databricks","Datadog Logs","Tableau","Clay","HubSpot","LinkedIn","Shopify","WhatsApp Business","Google Workspace"] },
-        { "id": "v2-finance", "name": "Finance & Markets", "apps": ["Square","Clay","HubSpot","LinkedIn","Shopify","WhatsApp Business","Google Workspace"] },
-        { "id": "v2-healthcare", "name": "Healthcare", "apps": ["ClickUp","Dropbox","Microsoft Excel","MS Office","Notion","Slack","Google Workspace","notion"] },
-        { "id": "v2-productivity", "name": "Productivity", "apps": ["ClickUp","Dropbox","Microsoft Excel","MS Office","Notion","Slack","Clay","HubSpot","LinkedIn","Shopify","WhatsApp Business","Square","Google Workspace","notion"] }
+        { "id": "v2-commercial", "name": "Commercial", "apps": ["Clay","Google Analytics","Shopify","ClickUp","Google Drive","Google Workspace","MS Office","Notion","Square","Adobe Acrobat Sign","Airtable","Bloomberg Terminal","ClaimIt","Frame","Gainsight","Gusto","Hilton Honors","HubSpot","Loom","Muck Rack","MyCase","MyTravelGov","myUSCIS","PayU","SketchUp","Sprout Social","Telegram","WhatsApp Business","Zendesk V2","Slack","American Express","Bank of America","BILL","BlackLine","Ramp","Sage Intacct","Zip Procurement","Amazon","Citi","notion"] },
+        { "id": "v2-creative", "name": "Creative & Design", "apps": ["ClickUp","Google Drive","Google Workspace","MS Office","Notion","Square","Clay","Google Analytics","Shopify","Adobe Acrobat Sign","Airtable","Bloomberg Terminal","ClaimIt","Frame","Gainsight","Gusto","Hilton Honors","HubSpot","Loom","Muck Rack","MyCase","MyTravelGov","myUSCIS","PayU","SketchUp","Sprout Social","Telegram","WhatsApp Business","Zendesk V2","Slack","American Express","Bank of America","BILL","BlackLine","Ramp","Sage Intacct","Zip Procurement","Amazon","Citi","notion"] },
+        { "id": "v2-engineering", "name": "Engineering & Data", "apps": ["Tableau","Clay","Google Analytics","Shopify","ClickUp","Google Drive","Google Workspace","MS Office","Notion","Square","Adobe Acrobat Sign","Airflow","Airtable","Amplitude","Bloomberg Terminal","ClaimIt","CoverMyMeds","Frame","Gainsight","GitLab","Gusto","Hilton Honors","HubSpot","Loom","Mixpanel","Muck Rack","MyCase","MyTravelGov","myUSCIS","OpenMRS","PayU","Photon Health","SketchUp","Sprout Social","Telegram","VS Code","WhatsApp Business","Zendesk V2","Slack","American Express","Bank of America","BILL","BlackLine","Ramp","Sage Intacct","Zip Procurement","Amazon","Citi","notion"] },
+        { "id": "v2-finance", "name": "Finance & Markets", "apps": ["Square","Clay","Google Analytics","Shopify","Google Workspace","Bloomberg Terminal","ClaimIt","Gainsight","Hilton Honors","HubSpot","Muck Rack","PayU","Sprout Social","WhatsApp Business","Zendesk V2","American Express","Bank of America","BILL","BlackLine","Ramp","Sage Intacct","Zip Procurement","Amazon","Citi"] },
+        { "id": "v2-healthcare", "name": "Healthcare", "apps": ["ClickUp","Google Drive","Google Workspace","MS Office","Notion","Adobe Acrobat Sign","Airtable","CoverMyMeds","Gusto","Loom","MyCase","MyTravelGov","myUSCIS","OpenMRS","Photon Health","Telegram","Slack","American Express","Bank of America","BILL","BlackLine","Ramp","Sage Intacct","Zip Procurement","Amazon","Citi","Square","notion"] },
+        { "id": "v2-productivity", "name": "Productivity", "apps": ["ClickUp","Google Drive","Google Workspace","MS Office","Notion","Clay","Google Analytics","Shopify","Square","Adobe Acrobat Sign","Airtable","Bloomberg Terminal","ClaimIt","Frame","Gainsight","Gusto","Hilton Honors","HubSpot","Loom","Muck Rack","MyCase","MyTravelGov","myUSCIS","PayU","SketchUp","Sprout Social","Telegram","WhatsApp Business","Zendesk V2","Slack","American Express","Bank of America","BILL","BlackLine","Ramp","Sage Intacct","Zip Procurement","Amazon","Citi","notion"] }
       ] },
       { "name": "Individual apps", "pods": [
         { "id": "ia-commercial", "name": "Commercial", "apps": ["Ahrefs Site Explorer","Amazon Ads Campaign Manager","AWeber","Constant Contact","ConvertKit","eBay Seller Hub","Getfly CRM","GetResponse","Google Analytics","Google Trends","HoneyBook","Instantly","Kommo CRM","LinkedIn Campaign Manager","Pipedrive","Salesforce"] },
